@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#292d24">
+<title>暖爪 Pawlight｜让每只猫都被看见</title>
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+:root{--ink:#292d24;--cream:#f7f5ed;--gold:#e9b958;--muted:#858579;--line:#e8e5da;--paper:#fffefa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.serif{font-family:Georgia,"Noto Serif SC",serif}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,72px);background:#fbfaf5;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1000}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:43px;height:43px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:#f5d78f;font-size:24px}.brandname{font-family:Georgia,serif;font-size:22px;letter-spacing:.04em}.brandname small{font:10px Inter,sans-serif;letter-spacing:.2em;color:#a4874d;margin-left:6px}.tagline{font-size:9px;letter-spacing:.22em;color:#929184;margin-top:4px}.nav{display:flex;gap:5px;overflow:auto}.nav button{border:0;background:transparent;color:#77786d;padding:11px 15px;border-radius:30px;font-size:13px;white-space:nowrap}.nav button.active,.nav button:hover{background:var(--ink);color:#fff4d9}.nav-cta{border:1px solid #d9d5c8;border-radius:30px;padding:10px 16px;background:transparent;font-size:12px}.page{display:none}.page.active{display:block}.intro{padding:48px clamp(18px,5vw,72px) 25px;display:flex;align-items:end;justify-content:space-between;gap:24px}.eyebrow{font-size:10px;letter-spacing:.25em;color:#a78036}.intro h1{font:clamp(34px,5vw,58px)/1.18 Georgia,"Noto Serif SC",serif;margin:13px 0}.intro p{font-size:13px;color:var(--muted);margin:0}.stats{display:flex;gap:0}.stat{padding:0 22px;border-right:1px solid var(--line);text-align:center}.stat:last-child{border:0}.stat b{display:block;font:28px Georgia,serif}.stat span{font-size:10px;color:var(--muted)}.map-wrap{margin:0 clamp(12px,4vw,60px);border:1px solid #dedbcc;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 12px 40px #302d1c0b}.map-head{background:#30352b;color:#f5efdd;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px}.live{display:inline-block;width:7px;height:7px;background:#e8b44d;border-radius:50%;margin-right:8px;box-shadow:0 0 0 5px #e8b44d22}.legend{font-size:10px;color:#d8d1bb}.legend span{margin-left:12px}#map{height:540px;width:100%;background:#e8e7dc;position:relative;z-index:1}.map-note{padding:11px 18px;background:#fbfaf5;color:#858579;font-size:10px;display:flex;justify-content:space-between;gap:10px}.map-tools{position:absolute;z-index:500;top:15px;left:55px;display:flex;gap:8px}.map-tools input{width:min(260px,52vw);border:1px solid #ddd8c9;border-radius:10px;padding:11px 13px;background:#fffefa;box-shadow:0 3px 12px #3332;font-size:12px}.map-tools button{border:0;background:#30352b;color:#fff4d9;border-radius:10px;padding:0 13px;font-size:11px;box-shadow:0 3px 12px #3332}.leaflet-container{font-family:Inter,"Microsoft YaHei",sans-serif}.leaflet-popup-content-wrapper{border-radius:13px}.popup-cat{width:205px}.popup-cat img{width:100%;height:115px;object-fit:cover;border-radius:8px}.popup-cat b{display:block;margin:8px 0 3px;font-size:14px}.popup-cat p{font-size:11px;color:#777;margin:0 0 8px}.popup-cat button{background:#30352b;color:#fff2d5;border:0;padding:8px 12px;border-radius:7px;font-size:11px}.cat-icon{width:48px;height:48px;border-radius:50%;border:3px solid #fff7df;box-shadow:0 0 0 5px #e8b44c55,0 0 24px 8px #e8b44c99;overflow:hidden;background:#fff}.cat-icon img{width:100%;height:100%;object-fit:cover}.section{padding:52px clamp(18px,5vw,72px)}.section-title{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px;gap:15px}.section-title h2{font:30px Georgia,"Noto Serif SC",serif;margin:8px 0 0}.section-title p{font-size:12px;color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.cat-card,.story-card,.form-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}.cat-card img{width:100%;height:190px;object-fit:cover;display:block}.card-body{padding:14px}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.card-top b{font-size:14px}.pill{font-size:10px;color:#98733a;background:#f4efdf;padding:5px 9px;border-radius:20px;white-space:nowrap}.card-body p{font-size:11px;color:var(--muted);margin:9px 0 0}.text-link{border:0;background:none;color:#9b793e;font-size:12px;padding:8px 0}.form-shell{max-width:920px;margin:0 auto;padding:48px 20px 70px}.form-shell h1{font:42px Georgia,"Noto Serif SC",serif;margin:10px 0}.lead{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:28px}.form-card{padding:clamp(18px,4vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:19px}.form-heading{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:14px;font-weight:650}.field{display:flex;flex-direction:column;gap:8px;font-size:12px;color:#57584f}.field.full{grid-column:1/-1}.field input,.field select,.field textarea{width:100%;border:1px solid #e1dfd5;border-radius:9px;background:#fff;padding:12px;color:#303229;outline:none;font-size:13px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#c39b50;box-shadow:0 0 0 3px #c39b501c}.field textarea{resize:vertical;min-height:95px}.upload{border:1px dashed #c9c4b3;background:#faf9f4;border-radius:12px;padding:25px;text-align:center;cursor:pointer;color:#777;font-size:12px}.upload input{display:none}.preview{display:flex;gap:8px;flex-wrap:wrap}.preview img{width:72px;height:72px;object-fit:cover;border-radius:8px}.checkrow{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:#68685d;line-height:1.6}.checkrow input{accent-color:#b28a43;margin-top:3px}.submit-row{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.primary{border:0;background:#30352b;color:#fff3d8;border-radius:9px;padding:13px 20px;font-size:12px}.primary:hover{background:#505643}.hint{font-size:10px;color:#89897e;line-height:1.6}.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.story-card img{width:100%;height:220px;object-fit:cover;display:block}.story-card .card-body{padding:19px}.story-card h3{font:21px Georgia,"Noto Serif SC",serif;margin:14px 0 8px}.story-card p{font-size:12px;line-height:1.8;color:var(--muted)}.story-banner{margin-top:25px;background:#eae9dd;border-radius:16px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:15px}.story-banner h3{font:24px Georgia,serif;margin:8px 0}.footer{background:#30352b;color:#eee8d7;padding:30px clamp(18px,5vw,72px);display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:11px}.footer small{color:#aaa894;line-height:1.8}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#30352b;color:#fff3d8;padding:13px 20px;border-radius:30px;font-size:12px;z-index:2000;display:none;box-shadow:0 8px 25px #0003}.modal-backdrop{position:fixed;inset:0;background:#171a15a8;z-index:1500;display:none;place-items:center;padding:18px}.modal{background:#fffefa;border-radius:17px;padding:25px;max-width:430px;width:100%;box-shadow:0 20px 60px #0003}.modal h3{font:25px Georgia,serif;margin:0 0 10px}.modal p{font-size:12px;color:#777;line-height:1.8}.modal .actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.secondary{border:1px solid #ddd8c9;background:white;border-radius:8px;padding:10px 14px;font-size:12px}
+@media(max-width:850px){.topbar{height:auto;min-height:70px;flex-wrap:wrap;padding:12px 18px}.nav{order:3;width:100%;padding-top:7px}.nav-cta{display:none}.intro{padding-top:32px;align-items:start;flex-direction:column}.cards{grid-template-columns:repeat(2,1fr)}.cards .cat-card img{height:160px}.stories{grid-template-columns:1fr 1fr}#map{height:470px}.map-note{flex-direction:column}.stats{width:100%;justify-content:flex-start}.stat{padding:0 18px 0 0;margin-right:18px}}@media(max-width:540px){.brandname{font-size:19px}.intro h1{font-size:38px}.cards{gap:10px}.cards .cat-card img{height:125px}.card-body{padding:10px}.stories{grid-template-columns:1fr}.story-card img{height:210px}.form-card{grid-template-columns:1fr}.field.full,.form-heading,.submit-row{grid-column:1}.form-shell h1{font-size:34px}.submit-row{align-items:flex-start;flex-direction:column}.footer{flex-direction:column;align-items:flex-start}.legend{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="brandmark">🐈</div><div><div class="brandname">暖爪 <small>PAWLIGHT</small></div><div class="tagline">EVERY PAW DESERVES A HOME</div></div></div>
+ <nav class="nav" aria-label="主导航"><button class="active" data-page="map">猫咪地图</button><button data-page="rescue">发布救助</button><button data-page="adopt">申请领养</button><button data-page="stories">猫咪回访</button></nav>
+ <button class="nav-cta" data-goto="rescue">＋ 帮助一只猫</button>
+</header>
+
+<main>
+<section id="page-map" class="page active">
+ <div class="intro"><div><div class="eyebrow">A LITTLE LIGHT, A BIG DIFFERENCE</div><h1>城市很大，<br>愿每只猫都被看见。</h1><p>在真实地图上寻找猫咪踪迹，让每一次发现都成为救助的开始。</p></div><div class="stats"><div class="stat"><b id="catCount">05</b><span>地图示例猫咪</span></div><div class="stat"><b>—</b><span>等待救助</span></div><div class="stat"><b>—</b><span>找到新家</span></div></div></div>
+ <div class="map-wrap"><div class="map-head"><div><i class="live"></i>LIVE CAT MAP <span style="color:#aaa997">/ 真实城市地图</span></div><div class="legend"><span>✦ 暖光标记为示例猫咪点位</span><span>⌖ 可拖动、缩放地图</span></div></div>
+ <div style="position:relative"><div class="map-tools"><input id="mapSearch" placeholder="搜索地点 / 地址，例如：三里屯"><button id="searchBtn">定位地点</button></div><div id="map" aria-label="可交互地图"></div></div>
+ <div class="map-note"><span>地图底图 © OpenStreetMap contributors。示例猫咪坐标为演示点位，不代表真实发现或救助信息。</span><span>点击猫咪标记查看照片与状态 · 拖动地图探索其他区域</span></div></div>
+ <section class="section"><div class="section-title"><div><div class="eyebrow">MEET YOUR NEW FRIEND</div><h2>正在等待家的猫咪</h2></div><p>每一个名字，都是一个等待被看见的生命。</p></div>
+ <div class="cards">
+  <article class="cat-card"><img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=700&auto=format&fit=crop&q=85" alt="橘白猫"><div class="card-body"><div class="card-top"><b>小橘</b><span class="pill">待救助</span></div><p>橘白猫 · 约1岁 · 东街附近（示例）</p><button class="text-link" data-cat="0">查看地图位置 →</button></div></article>
+  <article class="cat-card"><img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=700&auto=format&fit=crop&q=85" alt="猫咪奶糖"><div class="card-body"><div class="card-top"><b>奶糖</b><span class="pill">待领养</span></div><p>狸花猫 · 约8个月 · 梧桐路附近（示例）</p><button class="text-link" data-cat="1">查看地图位置 →</button></div></article>
+  <article class="cat-card"><img src="https://images.unsplash.com/photo-1495360010541-f48722b34f7d?w=700&auto=format&fit=crop&q=85" alt="黑猫"><div class="card-body"><div class="card-top"><b>煤球</b><span class="pill">待救助</span></div><p>黑猫 · 约2岁 · 河边公园（示例）</p><button class="text-link" data-cat="2">查看地图位置 →</button></div></article>
+  <article class="cat-card"><img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=700&auto=format&fit=crop&q=85" alt="三花猫"><div class="card-body"><div class="card-top"><b>花卷</b><span class="pill">待领养</span></div><p>三花猫 · 约1岁 · 南巷附近（示例）</p><button class="text-link" data-cat="3">查看地图位置 →</button></div></article>
+ </div></section>
+</section>
+
+<section id="page-rescue" class="page"><div class="form-shell"><div class="eyebrow">REPORT & RESCUE</div><h1>让我们一起，发现它。</h1><p class="lead">如果你在街角遇见了流浪猫，请留下它的踪迹。尽可能提供清晰照片、准确地点和猫咪状态，方便救助者判断情况。</p>
+<form id="rescueForm" class="form-card">
+ <div class="form-heading">01 / 猫咪基本信息</div>
+ <label class="field">猫咪昵称（可选）<input name="nickname" placeholder="例如：小橘、煤球"></label>
+ <label class="field">猫咪类型<select name="breed" required><option value="">请选择</option><option>中华田园猫</option><option>橘猫</option><option>狸花猫</option><option>三花猫</option><option>奶牛猫</option><option>黑猫</option><option>白猫</option><option>其他 / 不确定</option></select></label>
+ <label class="field">毛色及外观<input name="appearance" required placeholder="例如：橘白相间，尾巴有环纹"></label>
+ <label class="field">猫咪当前状态<select name="condition" required><option value="">请选择</option><option>健康，正常活动</option><option>疑似受伤，需要救助</option><option>幼猫，需要照顾</option><option>疑似怀孕 / 哺乳</option><option>其他情况</option></select></label>
+ <div class="form-heading">02 / 发现地点</div>
+ <label class="field full">详细地点<input name="location" id="rescueLocation" required placeholder="例如：北京市朝阳区三里屯附近的具体地标"></label>
+ <label class="field full">地图选点（可选）<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="secondary" id="pickOnMap">在地图上选择位置</button><span class="hint" id="pickedCoords">尚未选择坐标</span></div></label>
+ <div class="form-heading">03 / 上传照片</div>
+ <label class="field full"><span class="upload">＋<br><br>点击选择猫咪照片<br><small>可选择多张 JPG / PNG 图片</small><input type="file" id="rescuePhotos" accept="image/*" multiple></span><div class="preview" id="photoPreview"></div></label>
+ <label class="field full">补充说明<textarea name="details" placeholder="是否亲人、是否有人投喂、出现频率、是否有受伤迹象等"></textarea></label>
+ <div class="submit-row"><span class="hint">演示版不会将信息上传至服务器；正式上线需接入后台和审核流程。</span><button class="primary" type="submit">提交救助信息 →</button></div>
+</form></div></section>
+
+<section id="page-adopt" class="page"><div class="form-shell"><div class="eyebrow">FIND A FOREVER HOME</div><h1>给它一个家，也给自己一个伙伴。</h1><p class="lead">领养不是一时心动，而是一份长期承诺。请认真填写资料，救助方可据此与你进一步沟通。</p>
+<form id="adoptForm" class="form-card">
+ <div class="form-heading">01 / 领养人基本信息</div>
+ <label class="field">真实姓名<input name="name" required placeholder="请输入姓名"></label>
+ <label class="field">手机号码<input name="phone" type="tel" required pattern="1[3-9][0-9]{9}" placeholder="请输入11位中国大陆手机号"></label>
+ <label class="field">所在城市<input name="city" required placeholder="例如：北京市"></label>
+ <label class="field">年龄范围<select name="age" required><option value="">请选择</option><option>18–24岁</option><option>25–30岁</option><option>31–40岁</option><option>41–50岁</option><option>50岁以上</option></select></label>
+ <div class="form-heading">02 / 居住环境与养宠情况</div>
+ <label class="field">居住情况<select name="home" required><option value="">请选择</option><option>自有住房</option><option>租房，房东允许养宠</option><option>与家人共同居住</option><option>其他</option></select></label>
+ <label class="field">家庭成员是否同意<select name="family" required><option value="">请选择</option><option>全体同意</option><option>正在沟通</option><option>暂不同意</option></select></label>
+ <label class="field">养猫经验<select name="experience" required><option value="">请选择</option><option>有，正在养猫</option><option>有，曾经养过</option><option>没有，但愿意学习</option></select></label>
+ <label class="field">家中其他宠物<select name="pets" required><option value="">请选择</option><option>没有</option><option>有猫</option><option>有狗</option><option>有其他宠物</option></select></label>
+ <label class="field full">为什么想领养猫咪？<textarea name="reason" required placeholder="简单介绍你的领养想法、时间安排与照顾计划"></textarea></label>
+ <div class="form-heading">03 / 领养承诺</div>
+ <div class="field full" style="gap:13px"><label class="checkrow"><input type="checkbox" required>承诺不遗弃、不虐待猫咪，并承担长期照顾责任。</label><label class="checkrow"><input type="checkbox" required>接受科学喂养、定期疫苗及必要的医疗护理。</label><label class="checkrow"><input type="checkbox" required>同意救助方进行必要的领养沟通及后续回访。</label></div>
+ <div class="submit-row"><span class="hint">手机号和姓名属于个人信息。正式上线需配置加密存储、访问权限及隐私政策。</span><button class="primary" type="submit">提交领养申请 →</button></div>
+</form></div></section>
+
+<section id="page-stories" class="page"><div class="section"><div class="eyebrow">HAPPY ENDINGS, REAL STORIES</div><h1 class="serif" style="font-size:clamp(36px,5vw,52px);margin:12px 0">后来，它们都有了家。</h1><p class="lead">每一次救助的终点，都可以是一个新的开始。</p>
+ <div class="stories">
+  <article class="story-card"><img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=900&auto=format&fit=crop&q=85" alt="猫咪在家中"><div class="card-body"><span class="pill">成功领养 · 回访示例</span><h3>奶糖的第一张沙发照</h3><p>从街边的小小身影，到如今每天准时等在门口的小伙伴。奶糖已经慢慢适应了新生活。</p></div></article>
+  <article class="story-card"><img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=900&auto=format&fit=crop&q=85" alt="橘猫"><div class="card-body"><span class="pill">成功救助 · 回访示例</span><h3>小橘终于不再流浪</h3><p>经过检查、治疗和照顾，小橘如今已经成为家里的小太阳。</p></div></article>
+  <article class="story-card"><img src="https://images.unsplash.com/photo-1495360010541-f48722b34f7d?w=900&auto=format&fit=crop&q=85" alt="猫咪休息"><div class="card-body"><span class="pill">成功领养 · 回访示例</span><h3>煤球的幸福日常</h3><p>曾经不敢靠近人的小黑猫，现在有了自己的窗台、玩具和每天都会回家的人。</p></div></article>
+ </div>
+ <div class="story-banner"><div><div class="eyebrow">YOUR STORY MATTERS</div><h3>你也有一段救助故事吗？</h3><div class="hint">让更多人看见它的变化与幸福。</div></div><button class="primary" data-goto="rescue">分享一段故事 →</button></div>
+</div></section>
+</main>
+<footer class="footer"><div><div class="serif" style="font-size:22px">暖爪 PAWLIGHT</div><small>EVERY PAW DESERVES A HOME.</small></div><small>发现 · 救助 · 领养 · 陪伴<br>让每一个生命，都有被看见的机会。</small><small>© PAWLIGHT · WEBSITE DEMO</small></footer>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="modal"><div class="modal"><h3 id="modalTitle">提示</h3><p id="modalText"></p><div class="actions"><button class="secondary" id="modalClose">关闭</button></div></div></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const toast=msg=>{const t=$("#toast");t.textContent=msg;t.style.display="block";clearTimeout(window._pawToast);window._pawToast=setTimeout(()=>t.style.display="none",3000)};
+const showModal=(title,msg)=>{$("#modalTitle").textContent=title;$("#modalText").textContent=msg;$("#modal").style.display="grid"};
+$("#modalClose").onclick=()=>$("#modal").style.display="none";
+function go(page){$$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));$$(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));window.scrollTo({top:0,behavior:"smooth"});if(page==="map"&&window.catMap)setTimeout(()=>catMap.invalidateSize(),150)}
+$$("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+$$("[data-goto]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.goto)));
+
+const cats=[
+{name:"小橘",status:"待救助",breed:"橘白猫 · 约1岁",place:"东街附近 · 示例点位",lat:39.9368,lng:116.4057,img:"https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=500&auto=format&fit=crop&q=85",desc:"橘白猫，约1岁。此处为演示资料，非真实救助记录。"},
+{name:"奶糖",status:"待领养",breed:"狸花猫 · 约8个月",place:"梧桐路附近 · 示例点位",lat:39.9237,lng:116.4330,img:"https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=500&auto=format&fit=crop&q=85",desc:"性格亲人，寻找长期稳定的家庭。此处为演示资料。"},
+{name:"煤球",status:"待救助",breed:"黑猫 · 约2岁",place:"河边公园附近 · 示例点位",lat:39.9492,lng:116.4475,img:"https://images.unsplash.com/photo-1495360010541-f48722b34f7d?w=500&auto=format&fit=crop&q=85",desc:"黑猫，需要进一步观察。此处为演示资料。"},
+{name:"花卷",status:"待领养",breed:"三花猫 · 约1岁",place:"南巷附近 · 示例点位",lat:39.9070,lng:116.4165,img:"https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=500&auto=format&fit=crop&q=85",desc:"三花猫，已完成基础检查（示例）。"},
+{name:"小白",status:"待救助",breed:"白猫 · 年龄未知",place:"旧货市场附近 · 示例点位",lat:39.9142,lng:116.3900,img:"https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?w=500&auto=format&fit=crop&q=85",desc:"白猫，具体情况待志愿者核实。此处为演示资料。"}
+];
+let catMap,markers=[];
+function initMap(){
+ if(!window.L){$("#map").innerHTML='<div style="padding:35px;color:#666">地图组件暂时无法加载，请检查网络连接后刷新页面。</div>';return}
+ catMap=L.map("map",{scrollWheelZoom:true}).setView([39.925,116.415],13);
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors'}).addTo(catMap);
+ cats.forEach((c,i)=>{
+  const icon=L.divIcon({className:"",html:`<div class="cat-icon"><img src="${c.img}" alt=""></div>`,iconSize:[48,48],iconAnchor:[24,24],popupAnchor:[0,-22]});
+  const marker=L.marker([c.lat,c.lng],{icon}).addTo(catMap);
+  marker.bindPopup(`<div class="popup-cat"><img src="${c.img}" alt="${c.name}"><b>${c.name} · ${c.status}</b><p>${c.breed}<br>${c.place}</p><p>${c.desc}</p><button onclick="document.dispatchEvent(new CustomEvent('pawlight-cat-action',{detail:${i}}))">查看猫咪信息</button></div>`);
+  markers.push(marker);
+ });
+}
+initMap();
+document.addEventListener("pawlight-cat-action",e=>{const c=cats[e.detail];showModal(c.name+" · "+c.status,c.breed+"。"+c.place+"。"+c.desc)});
+$$("[data-cat]").forEach(b=>b.addEventListener("click",()=>{const i=Number(b.dataset.cat);go("map");setTimeout(()=>{catMap.setView([cats[i].lat,cats[i].lng],16);markers[i].openPopup()},200)}));
+$("#searchBtn").onclick=async()=>{const q=$("#mapSearch").value.trim();if(!q){toast("请先输入一个地点或地址");return}try{const url="https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(q);const r=await fetch(url,{headers:{"Accept-Language":"zh-CN"}});const d=await r.json();if(!d.length){toast("没有找到该地点，请尝试更具体的地址");return}catMap.setView([Number(d[0].lat),Number(d[0].lon)],16);L.popup().setLatLng([Number(d[0].lat),Number(d[0].lon)]).setContent("搜索位置："+q).openOn(catMap)}catch(e){toast("地点搜索暂时不可用，请稍后再试")}};
+$("#mapSearch").addEventListener("keydown",e=>{if(e.key==="Enter")$("#searchBtn").click()});
+
+let chosen=null;
+$("#pickOnMap").onclick=()=>{go("map");toast("请点击地图上猫咪附近的位置，选择地点");catMap.once("click",e=>{chosen=e.latlng;$("#pickedCoords").textContent="已选择："+chosen.lat.toFixed(5)+", "+chosen.lng.toFixed(5);$("#rescueLocation").value=$("#rescueLocation").value||"地图选点（请补充详细地址）";go("rescue")})};
+$("#rescuePhotos").addEventListener("change",e=>{const box=$("#photoPreview");box.innerHTML="";[...e.target.files].slice(0,6).forEach(f=>{const u=URL.createObjectURL(f),im=document.createElement("img");im.src=u;box.appendChild(im)})});
+$("#rescueForm").addEventListener("submit",e=>{e.preventDefault();if(!e.target.reportValidity())return;showModal("救助信息已填写","这是可交互的网站演示版：表单内容目前只在本页面校验，不会上传或保存。正式上线后可将记录写入数据库，并由管理员审核后发布到地图。");e.target.reset();$("#photoPreview").innerHTML="";chosen=null;$("#pickedCoords").textContent="尚未选择坐标"});
+$("#adoptForm").addEventListener("submit",e=>{e.preventDefault();if(!e.target.reportValidity())return;showModal("领养申请已填写","感谢你愿意给它一个家。当前为前端演示，不会传输或保存姓名、手机号等个人信息。正式上线前需要配置安全后台、隐私政策和授权流程。");e.target.reset()});
+})();
+</script>
+</body>
+</html>
